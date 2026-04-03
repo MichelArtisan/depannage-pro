@@ -3,6 +3,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import CrmNav from '@/components/CrmNav'
 
 interface VisitorPin {
   id: string
@@ -32,25 +33,19 @@ export default function CartePage() {
   const router = useRouter()
 
   useEffect(() => {
-    fetch('/api/crm/visitors')
-      .then(r => {
-        if (r.status === 401) { router.push('/crm'); return null }
-        return r.json()
-      })
-      .then((data: (VisitorPin & { click_count: number })[]) => {
-        if (!data) return
-        setTotal(data.length)
-        const withGeo = data.filter(v => v.lat != null && v.lng != null)
-        setVisitors(withGeo)
-      })
+    fetch('/api/crm/visitors').then(r => {
+      if (r.status === 401) { router.push('/crm'); return null }
+      return r.json()
+    }).then((data: (VisitorPin & { click_count: number })[]) => {
+      if (!data) return
+      setTotal(data.length)
+      setVisitors(data.filter(v => v.lat != null && v.lng != null))
+    })
   }, [router])
 
   useEffect(() => {
     if (!mapRef.current || visitors.length === 0 || mapInstance.current) return
-
-    // Leaflet chargé dynamiquement (SSR incompatible)
     import('leaflet').then(L => {
-      // Fix icônes manquantes avec Leaflet + bundler
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       delete (L.Icon.Default.prototype as any)._getIconUrl
       L.Icon.Default.mergeOptions({
@@ -58,136 +53,116 @@ export default function CartePage() {
         iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
         shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
       })
-
       if (!mapRef.current) return
-      const map = L.map(mapRef.current).setView([48.8566, 2.3522], 10)
+      const map = L.map(mapRef.current).setView([48.8566, 2.3522], 11)
       mapInstance.current = map
-
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap',
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '© OpenStreetMap © CARTO',
         maxZoom: 19,
       }).addTo(map)
 
       visitors.forEach(v => {
-        const accuracyText = v.geo_accuracy ? `±${Math.round(v.geo_accuracy)}m` : ''
-        const marker = L.marker([v.lat, v.lng]).addTo(map)
+        const marker = L.circleMarker([v.lat, v.lng], {
+          radius: 10,
+          fillColor: '#6366f1',
+          color: '#fff',
+          weight: 2,
+          opacity: 1,
+          fillOpacity: 0.9,
+        }).addTo(map)
         marker.bindPopup(`
-          <div style="font-family:sans-serif;min-width:160px">
-            <div style="font-weight:bold;font-size:14px">${v.city}, ${v.country}</div>
-            <div style="color:#666;font-size:12px">${accuracyText}</div>
-            <hr style="margin:6px 0"/>
-            <div style="font-size:12px">📱 ${v.device} — ${v.browser}</div>
-            <div style="font-size:12px">🖱️ ${v.click_count} clics — ${v.visit_count} visites</div>
-            <div style="font-size:11px;color:#999;margin-top:4px">${fmt(v.last_visit)}</div>
+          <div style="font-family:system-ui;min-width:160px;background:#1a1a2e;color:#fff;border-radius:8px;padding:4px">
+            <div style="font-weight:700;font-size:14px">${v.city}, ${v.country}</div>
+            ${v.geo_accuracy ? `<div style="color:#a5b4fc;font-size:11px">±${Math.round(v.geo_accuracy)}m</div>` : ''}
+            <hr style="margin:8px 0;border-color:rgba(255,255,255,0.1)"/>
+            <div style="font-size:12px;color:#c4b5fd">📱 ${v.device} · ${v.browser}</div>
+            <div style="font-size:12px;color:#c4b5fd">⚡ ${v.click_count} clics · ${v.visit_count} visites</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:4px">${fmt(v.last_visit)}</div>
           </div>
         `)
         marker.on('click', () => setSelected(v))
       })
 
-      // Centrage automatique sur tous les points
-      if (visitors.length > 0) {
+      if (visitors.length > 1) {
         const bounds = L.latLngBounds(visitors.map(v => [v.lat, v.lng]))
         map.fitBounds(bounds, { padding: [40, 40] })
       }
     })
-
-    return () => {
-      mapInstance.current?.remove()
-      mapInstance.current = null
-    }
+    return () => { mapInstance.current?.remove(); mapInstance.current = null }
   }, [visitors])
 
-  async function logout() {
-    await fetch('/api/crm/logout', { method: 'POST' })
-    router.push('/crm')
-  }
-
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col">
-      <nav className="bg-gray-900 text-white px-6 py-4 flex items-center justify-between flex-shrink-0">
-        <div className="flex items-center gap-6">
-          <span className="font-bold text-lg">📊 CRM</span>
-          <Link href="/crm/dashboard" className="text-gray-300 hover:text-white text-sm">Dashboard</Link>
-          <Link href="/crm/visitors" className="text-gray-300 hover:text-white text-sm">Visiteurs</Link>
-          <Link href="/crm/clicks" className="text-gray-300 hover:text-white text-sm">Clics</Link>
-          <Link href="/crm/carte" className="text-blue-300 text-sm font-medium">🗺️ Carte</Link>
-        </div>
-        <button onClick={logout} className="text-gray-400 hover:text-white text-sm">Déconnexion</button>
-      </nav>
+    <div style={{ display: 'flex', minHeight: '100vh' }}>
+      <CrmNav />
+      <main style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
 
-      <div className="flex-1 flex flex-col">
-        {/* Barre d'info */}
-        <div className="bg-white border-b border-gray-200 px-6 py-3 flex items-center gap-6 text-sm flex-shrink-0">
-          <span className="text-gray-600">👥 <strong>{total}</strong> visiteurs au total</span>
-          <span className="text-gray-600">📍 <strong>{visitors.length}</strong> avec position GPS</span>
-          {visitors.length < total && (
-            <span className="text-orange-500 text-xs">
-              {total - visitors.length} visiteurs ont refusé ou le GPS n'était pas disponible
+        {/* Header */}
+        <div style={{ padding: '24px 32px', borderBottom: '1px solid rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', gap: '24px', flexShrink: 0 }}>
+          <div>
+            <h1 style={{ margin: 0, fontSize: '22px', fontWeight: 700, color: '#fff' }}>🗺️ Carte GPS</h1>
+            <p style={{ margin: '4px 0 0', color: 'rgba(255,255,255,0.3)', fontSize: '12px' }}>
+              {visitors.length} position{visitors.length > 1 ? 's' : ''} GPS · {total - visitors.length} sans GPS
+            </p>
+          </div>
+          {visitors.length > 0 && (
+            <span style={{ background: 'rgba(52,211,153,0.1)', border: '1px solid rgba(52,211,153,0.2)', color: '#34d399', fontSize: '12px', padding: '4px 12px', borderRadius: '20px' }}>
+              ✓ {visitors.length} visiteur{visitors.length > 1 ? 's' : ''} géolocalisé{visitors.length > 1 ? 's' : ''}
             </span>
           )}
         </div>
 
-        <div className="flex flex-1 overflow-hidden" style={{ height: 'calc(100vh - 120px)' }}>
+        <div style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
           {/* Carte */}
-          <div className="flex-1 relative">
-            {/* CSS Leaflet */}
-            <link
-              rel="stylesheet"
-              href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-            />
-            {visitors.length === 0 ? (
-              <div className="absolute inset-0 flex items-center justify-center text-gray-400 flex-col gap-3">
-                <div className="text-5xl">📍</div>
-                <div className="text-lg font-medium">Aucun visiteur avec position GPS</div>
-                <div className="text-sm">Les positions s'affichent quand les visiteurs autorisent la géolocalisation</div>
+          <div style={{ flex: 1, position: 'relative' }}>
+            <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+            {visitors.length === 0
+              ? <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '12px', color: 'rgba(255,255,255,0.2)' }}>
+                <div style={{ fontSize: '48px' }}>📍</div>
+                <div style={{ fontSize: '15px', fontWeight: 600 }}>Aucune position GPS</div>
+                <div style={{ fontSize: '13px' }}>Les visiteurs doivent autoriser la géolocalisation sur le site</div>
               </div>
-            ) : (
-              <div ref={mapRef} className="w-full h-full" />
-            )}
+              : <div ref={mapRef} style={{ width: '100%', height: '100%' }} />
+            }
           </div>
 
           {/* Panneau latéral */}
-          <div className="w-72 bg-white border-l border-gray-200 overflow-y-auto flex-shrink-0">
-            <div className="p-4 border-b border-gray-100">
-              <h2 className="font-bold text-gray-900">📍 Positions GPS</h2>
-              <p className="text-xs text-gray-400 mt-0.5">Cliquez sur un marqueur pour les détails</p>
-            </div>
-
+          <div style={{ width: '260px', borderLeft: '1px solid rgba(255,255,255,0.06)', overflowY: 'auto', flexShrink: 0 }}>
             {selected && (
-              <div className="p-4 border-b border-blue-100 bg-blue-50">
-                <div className="font-bold text-blue-900 text-sm">{selected.city}, {selected.country}</div>
-                <div className="text-xs text-blue-600 mt-1">
+              <div style={{ padding: '16px', borderBottom: '1px solid rgba(99,102,241,0.2)', background: 'rgba(99,102,241,0.08)' }}>
+                <div style={{ fontWeight: 700, color: '#fff', fontSize: '14px' }}>{selected.city}</div>
+                <div style={{ color: '#a5b4fc', fontSize: '12px', marginTop: '2px' }}>{selected.country}</div>
+                <div style={{ color: 'rgba(255,255,255,0.4)', fontSize: '11px', marginTop: '6px' }}>
                   {selected.lat.toFixed(5)}, {selected.lng.toFixed(5)}
                   {selected.geo_accuracy && ` ±${Math.round(selected.geo_accuracy)}m`}
                 </div>
-                <div className="text-xs text-gray-600 mt-2">📱 {selected.device} — {selected.browser}</div>
-                <div className="text-xs text-gray-600">🖱️ {selected.click_count} clics · {selected.visit_count} visites</div>
-                <div className="text-xs text-gray-400 mt-1">{fmt(selected.last_visit)}</div>
-                <Link
-                  href={`/crm/visitors/${selected.id}`}
-                  className="text-blue-600 text-xs hover:underline mt-2 block"
-                >
-                  Voir le profil complet →
+                <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.5)', marginTop: '8px' }}>📱 {selected.device} · {selected.browser}</div>
+                <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.5)', marginTop: '2px' }}>⚡ {selected.click_count} clics · {selected.visit_count} visites</div>
+                <Link href={`/crm/visitors/${selected.id}`} style={{ display: 'inline-block', marginTop: '10px', fontSize: '12px', color: '#6366f1', textDecoration: 'none', background: 'rgba(99,102,241,0.1)', border: '1px solid rgba(99,102,241,0.2)', padding: '4px 10px', borderRadius: '8px' }}>
+                  Voir le profil →
                 </Link>
               </div>
             )}
 
-            <div className="divide-y divide-gray-50">
+            <div>
+              {visitors.length === 0 && (
+                <div style={{ padding: '24px 16px', color: 'rgba(255,255,255,0.2)', fontSize: '13px', textAlign: 'center' }}>Aucune position GPS</div>
+              )}
               {visitors.map(v => (
-                <div
-                  key={v.id}
-                  className={`p-3 cursor-pointer hover:bg-gray-50 transition-colors ${selected?.id === v.id ? 'bg-blue-50' : ''}`}
-                  onClick={() => setSelected(v)}
-                >
-                  <div className="font-medium text-gray-800 text-sm">{v.city}</div>
-                  <div className="text-xs text-gray-400">{v.country} · {v.device}</div>
-                  <div className="text-xs text-gray-400">{v.click_count} clics · {fmt(v.last_visit)}</div>
+                <div key={v.id} onClick={() => setSelected(v)} style={{
+                  padding: '12px 16px',
+                  borderBottom: '1px solid rgba(255,255,255,0.04)',
+                  cursor: 'pointer',
+                  background: selected?.id === v.id ? 'rgba(99,102,241,0.08)' : 'transparent',
+                  transition: 'background 0.15s',
+                }}>
+                  <div style={{ fontWeight: 500, fontSize: '13px', color: '#fff' }}>{v.city}</div>
+                  <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.3)', marginTop: '2px' }}>{v.country} · {v.device} · {v.click_count} clics</div>
                 </div>
               ))}
             </div>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   )
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import Link from 'next/link'
+import CrmNav from '@/components/CrmNav'
 
 interface Click {
   id: number
@@ -22,6 +22,13 @@ function fmt(dt: string) {
   return new Date(dt).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })
 }
 
+const card: React.CSSProperties = {
+  background: 'rgba(255,255,255,0.04)',
+  border: '1px solid rgba(255,255,255,0.08)',
+  borderRadius: '16px',
+  backdropFilter: 'blur(10px)',
+}
+
 export default function ClicksPage() {
   const [clicks, setClicks] = useState<Click[]>([])
   const [search, setSearch] = useState('')
@@ -34,100 +41,117 @@ export default function ClicksPage() {
     }).then(d => d && setClicks(d))
   }, [router])
 
-  async function logout() {
-    await fetch('/api/crm/logout', { method: 'POST' })
-    router.push('/crm')
-  }
-
   const filtered = clicks.filter(c =>
     [c.element, c.element_text, c.page, c.city, c.country].some(f =>
       (f || '').toLowerCase().includes(search.toLowerCase())
     )
   )
 
-  // Comptage par élément
+  // Top 5 comptage
   const summary: Record<string, number> = {}
-  clicks.forEach(c => {
-    const key = c.element_text || c.element
-    summary[key] = (summary[key] || 0) + 1
-  })
-  const topElements = Object.entries(summary).sort((a, b) => b[1] - a[1]).slice(0, 5)
+  clicks.forEach(c => { const k = c.element_text || c.element; summary[k] = (summary[k] || 0) + 1 })
+  const top5 = Object.entries(summary).sort((a, b) => b[1] - a[1]).slice(0, 5)
+  const maxTop = top5[0]?.[1] || 1
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <nav className="bg-gray-900 text-white px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-6">
-          <span className="font-bold text-lg">📊 CRM</span>
-          <Link href="/crm/dashboard" className="text-gray-300 hover:text-white text-sm">Dashboard</Link>
-          <Link href="/crm/visitors" className="text-gray-300 hover:text-white text-sm">Visiteurs</Link>
-          <Link href="/crm/clicks" className="text-blue-300 text-sm font-medium">Clics</Link>
-          <Link href="/crm/carte" className="text-gray-300 hover:text-white text-sm">🗺️ Carte</Link>
+    <div style={{ display: 'flex', minHeight: '100vh' }}>
+      <CrmNav />
+      <main style={{ flex: 1, padding: '32px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '24px' }}>
+
+        <div>
+          <h1 style={{ margin: 0, fontSize: '24px', fontWeight: 700, color: '#fff' }}>Clics</h1>
+          <p style={{ margin: '4px 0 0', color: 'rgba(255,255,255,0.35)', fontSize: '13px' }}>{clicks.length} clics enregistrés</p>
         </div>
-        <button onClick={logout} className="text-gray-400 hover:text-white text-sm">Déconnexion</button>
-      </nav>
 
-      <main className="max-w-6xl mx-auto px-4 py-8 space-y-6">
-
-        {/* Résumé top 5 */}
-        <div className="bg-white rounded-2xl p-6 shadow-sm">
-          <h2 className="font-bold text-gray-900 mb-4">🏆 Top 5 éléments les plus cliqués</h2>
-          <div className="flex flex-wrap gap-3">
-            {topElements.map(([name, count]) => (
-              <div key={name} className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-2 flex items-center gap-2">
-                <span className="font-semibold text-blue-700 text-sm">{name}</span>
-                <span className="bg-blue-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">{count}x</span>
+        {/* Top 5 */}
+        <div style={{ ...card, padding: '24px' }}>
+          <div style={{ fontSize: '14px', fontWeight: 600, color: '#fff', marginBottom: '20px' }}>⚡ Top 5 — éléments les plus cliqués</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            {top5.length === 0 && <div style={{ color: 'rgba(255,255,255,0.2)', fontSize: '13px' }}>Aucun clic enregistré</div>}
+            {top5.map(([name, count], i) => (
+              <div key={name} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <span style={{
+                  width: '22px', height: '22px', borderRadius: '6px', flexShrink: 0,
+                  background: i === 0 ? 'rgba(245,158,11,0.2)' : 'rgba(255,255,255,0.05)',
+                  border: `1px solid ${i === 0 ? 'rgba(245,158,11,0.4)' : 'rgba(255,255,255,0.08)'}`,
+                  color: i === 0 ? '#fbbf24' : 'rgba(255,255,255,0.3)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  fontSize: '11px', fontWeight: 700,
+                }}>{i + 1}</span>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontSize: '13px', color: '#fff', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginBottom: '5px' }}>
+                    {name}
+                  </div>
+                  <div style={{ height: '3px', borderRadius: '2px', background: 'rgba(255,255,255,0.06)' }}>
+                    <div style={{
+                      height: '100%', width: `${(count / maxTop) * 100}%`,
+                      background: i === 0 ? 'linear-gradient(90deg, #f59e0b, #fbbf24)' : 'linear-gradient(90deg, #6366f1, #8b5cf6)',
+                      borderRadius: '2px',
+                    }} />
+                  </div>
+                </div>
+                <span style={{
+                  background: i === 0 ? 'rgba(245,158,11,0.15)' : 'rgba(99,102,241,0.15)',
+                  border: `1px solid ${i === 0 ? 'rgba(245,158,11,0.3)' : 'rgba(99,102,241,0.3)'}`,
+                  color: i === 0 ? '#fbbf24' : '#a5b4fc',
+                  fontSize: '12px', fontWeight: 700, padding: '3px 10px', borderRadius: '20px', flexShrink: 0,
+                }}>{count}x</span>
               </div>
             ))}
-            {topElements.length === 0 && <p className="text-gray-400 text-sm">Aucun clic enregistré</p>}
           </div>
         </div>
 
-        {/* Tableau détail */}
-        <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-bold text-gray-900">🖱️ Tous les clics ({clicks.length})</h1>
+        {/* Tableau */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ fontSize: '14px', fontWeight: 600, color: '#fff' }}>Tous les clics</div>
           <input
             type="text"
             placeholder="Rechercher..."
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            style={{
+              background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)',
+              borderRadius: '10px', padding: '9px 14px', color: '#fff', fontSize: '13px', outline: 'none', width: '200px',
+            }}
           />
         </div>
 
-        <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="bg-gray-50 border-b border-gray-200">
-                <tr>
-                  {['Élément cliqué', 'Page', 'Appareil', 'Localisation', 'Date/heure'].map(h => (
-                    <th key={h} className="text-left px-4 py-3 font-semibold text-gray-600 whitespace-nowrap">{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
-                {filtered.length === 0 && (
-                  <tr><td colSpan={5} className="text-center py-8 text-gray-400">Aucun clic</td></tr>
-                )}
-                {filtered.map(c => (
-                  <tr key={c.id} className="hover:bg-gray-50 transition-colors">
-                    <td className="px-4 py-3">
-                      <div className="font-medium text-gray-900">{c.element_text || '—'}</div>
-                      <div className="text-gray-400 text-xs truncate max-w-xs">{c.element}</div>
-                    </td>
-                    <td className="px-4 py-3 text-gray-500 text-xs">{c.page}</td>
-                    <td className="px-4 py-3 text-gray-600 whitespace-nowrap">
-                      {deviceIcon[c.device] || '💻'} {c.device || '—'}
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="text-gray-700">{c.city || '—'}</div>
-                      <div className="text-gray-400 text-xs">{c.country || ''}</div>
-                    </td>
-                    <td className="px-4 py-3 text-gray-500 text-xs whitespace-nowrap">{fmt(c.timestamp)}</td>
-                  </tr>
+        <div style={{ ...card, overflow: 'hidden' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
+            <thead>
+              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+                {['Élément cliqué', 'Page', 'Appareil', 'Localisation', 'Date / Heure'].map(h => (
+                  <th key={h} style={{ padding: '14px 16px', textAlign: 'left', color: 'rgba(255,255,255,0.3)', fontWeight: 600, fontSize: '11px', letterSpacing: '0.05em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{h}</th>
                 ))}
-              </tbody>
-            </table>
-          </div>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.length === 0 && (
+                <tr><td colSpan={5} style={{ textAlign: 'center', padding: '60px', color: 'rgba(255,255,255,0.2)', fontSize: '13px' }}>Aucun clic</td></tr>
+              )}
+              {filtered.map((c, i) => (
+                <tr key={c.id} style={{ borderBottom: i < filtered.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none' }}>
+                  <td style={{ padding: '14px 16px', maxWidth: '240px' }}>
+                    <div style={{ color: '#fff', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {c.element_text || '—'}
+                    </div>
+                    <div style={{ color: 'rgba(255,255,255,0.25)', fontSize: '11px', marginTop: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {c.element}
+                    </div>
+                  </td>
+                  <td style={{ padding: '14px 16px', color: 'rgba(255,255,255,0.4)', fontSize: '12px', maxWidth: '160px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.page}</td>
+                  <td style={{ padding: '14px 16px', color: 'rgba(255,255,255,0.6)', whiteSpace: 'nowrap' }}>
+                    {deviceIcon[c.device] || '💻'} {c.device || '—'}
+                  </td>
+                  <td style={{ padding: '14px 16px' }}>
+                    <div style={{ color: 'rgba(255,255,255,0.7)' }}>{c.city || '—'}</div>
+                    <div style={{ color: 'rgba(255,255,255,0.3)', fontSize: '11px' }}>{c.country || ''}</div>
+                  </td>
+                  <td style={{ padding: '14px 16px', color: 'rgba(255,255,255,0.3)', fontSize: '12px', whiteSpace: 'nowrap' }}>{fmt(c.timestamp)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </main>
     </div>

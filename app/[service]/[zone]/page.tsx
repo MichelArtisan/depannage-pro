@@ -6,6 +6,9 @@ import { getTechniciansForZone } from '@/lib/getTechnicians'
 import { serviceLabels, serviceEmoji, serviceDescription, serviceHeroTitle } from '@/data/config'
 import { PHONE_URGENCE_DISPLAY, PHONE_SOCIETE_DISPLAY, PHONE_URGENCE, PHONE_SOCIETE } from '@/data/config'
 import TechnicianCard from '@/components/TechnicianCard'
+import Reviews from '@/components/Reviews'
+import FAQ from '@/components/FAQ'
+import MapSection from '@/components/MapSection'
 import fs from 'fs'
 import path from 'path'
 
@@ -45,6 +48,52 @@ function hasTruckPhoto(slug: string): boolean {
   } catch { return false }
 }
 
+// ── Données services détaillés ──────────────────────────────────────────────
+
+type ServiceCard = {
+  icon: string
+  title: string
+  description: string
+}
+
+const serviceCards: Record<string, ServiceCard[]> = {
+  serrurier: [
+    { icon: '🚪', title: 'Ouverture porte claquée',   description: 'Intervention sans dégât, ouverture en douceur quelle que soit la serrure.' },
+    { icon: '🔒', title: 'Remplacement de serrure',   description: 'Pose de cylindre ou de serrure complète, toutes marques.' },
+    { icon: '🛡️', title: 'Blindage de porte',         description: 'Renforcement anti-effraction avec bloc-porte blindé certifié.' },
+    { icon: '🔑', title: 'Serrure multipoints',        description: 'Installation ou remplacement de serrure 3 et 5 points haute sécurité.' },
+    { icon: '📲', title: 'Digicode / badge',           description: "Contrôle d'accès numérique, interphone connecté, clavier à code." },
+    { icon: '🗄️', title: 'Coffre-fort',               description: 'Ouverture, installation et changement de combinaison de coffre-fort.' },
+  ],
+  plombier: [
+    { icon: '💧', title: "Fuite d'eau urgente",        description: 'Détection et réparation de fuite visible ou cachée, coupure immédiate.' },
+    { icon: '🚽', title: 'Débouchage WC / évier',      description: 'Débouchage mécanisé ou haute pression, évier, baignoire et canalisation.' },
+    { icon: '🔥', title: 'Chauffe-eau / ballon',       description: 'Dépannage, remplacement et installation de chauffe-eau électrique ou gaz.' },
+    { icon: '🪛', title: 'Robinetterie',               description: 'Remplacement de robinet, mitigeur, joint et pommeau de douche.' },
+    { icon: '🌊', title: 'Dégât des eaux',             description: "Intervention d'urgence et établissement du rapport pour votre assurance." },
+    { icon: '♨️',  title: 'Chauffage',                 description: 'Entretien, dépannage et remplacement de chaudière et radiateurs.' },
+  ],
+  electricien: [
+    { icon: '⚡', title: 'Panne électrique',           description: 'Diagnostic et remise en service rapide en cas de coupure générale ou partielle.' },
+    { icon: '🔌', title: 'Tableau / disjoncteur',      description: 'Remplacement de disjoncteur, mise à niveau du tableau électrique.' },
+    { icon: '📋', title: 'Mise aux normes NFC 15-100', description: 'Mise en conformité de votre installation selon la norme en vigueur.' },
+    { icon: '💡', title: 'Prise / luminaire',          description: "Installation ou remplacement de prises, interrupteurs et points d'éclairage." },
+    { icon: '🏠', title: 'Domotique',                  description: 'Automatisation, volets roulants connectés, thermostat intelligent.' },
+    { icon: '🚗', title: 'Borne de recharge',          description: 'Installation de wallbox pour véhicule électrique, conforme IRVE.' },
+  ],
+}
+
+// ── Garanties ───────────────────────────────────────────────────────────────
+
+const guarantees = [
+  { icon: '⏱️', title: 'Intervention sous 30 min', description: 'Nos techniciens interviennent en moins de 30 minutes sur Paris et le 92.' },
+  { icon: '📄', title: 'Devis gratuit',             description: 'Estimation chiffrée communiquée avant toute intervention, sans engagement.' },
+  { icon: '✅', title: 'Certifié et assuré',        description: 'Tous nos techniciens sont qualifiés, assurés en responsabilité civile.' },
+  { icon: '🔒', title: 'Paiement sécurisé',        description: "CB, espèces ou virement. Facture détaillée remise à l'issue de chaque intervention." },
+]
+
+// ────────────────────────────────────────────────────────────────────────────
+
 export default async function ServiceZonePage({ params }: Props) {
   const { service, zone: zoneSlug } = await params
 
@@ -66,6 +115,8 @@ export default async function ServiceZonePage({ params }: Props) {
     : (zone.heroGradient ?? 'from-blue-900 to-blue-700')
 
   const truckPhoto = is92 && hasTruckPhoto(zone.slug)
+
+  const cards = serviceCards[service] ?? []
 
   return (
     <main className="min-h-screen bg-gray-50 flex flex-col">
@@ -154,8 +205,51 @@ export default async function ServiceZonePage({ params }: Props) {
         </div>
       </section>
 
-      {/* ===== TECHNICIENS ===== */}
-      <section className="flex-1 px-3 py-6">
+      {/* ===== 1. SERVICES DÉTAILLÉS ===== */}
+      <section className="py-10 bg-white">
+        <div className="max-w-5xl mx-auto px-4">
+          <h2 className="text-2xl font-bold text-gray-900 text-center mb-1">
+            Nos prestations {label.toLowerCase()} à {zone.shortName}
+          </h2>
+          <p className="text-sm text-gray-500 text-center mb-7">
+            Intervention rapide, devis gratuit sur place
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {cards.map((card) => (
+              <div
+                key={card.title}
+                className="flex gap-4 bg-gray-50 rounded-2xl p-5 border border-gray-100 hover:border-blue-200 hover:bg-blue-50/30 transition-colors"
+              >
+                <span className="text-3xl flex-shrink-0 mt-0.5" aria-hidden="true">
+                  {card.icon}
+                </span>
+                <div>
+                  <h3 className="font-semibold text-gray-900 text-sm mb-1">{card.title}</h3>
+                  <p className="text-xs text-gray-500 leading-relaxed">{card.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          {/* CTA sous la grille */}
+          <div className="mt-7 text-center">
+            <a
+              href={`tel:${PHONE_URGENCE}`}
+              className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-bold px-7 py-4 rounded-2xl shadow-md transition-colors"
+            >
+              📞 Appeler pour un devis gratuit
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== 2. AVIS CLIENTS ===== */}
+      <Reviews service={service} zoneName={zone.shortName} />
+
+      {/* ===== 3. CARTE ===== */}
+      <MapSection zoneSlug={zone.slug} zoneName={zone.name} />
+
+      {/* ===== 4. TECHNICIENS ===== */}
+      <section className="flex-1 px-3 py-6 bg-white">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-center text-xl font-bold text-gray-900 mb-1">
             {label}s disponibles autour de {zone.shortName}
@@ -166,6 +260,33 @@ export default async function ServiceZonePage({ params }: Props) {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
             {technicians.map(tech => (
               <TechnicianCard key={tech.id} tech={tech} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== 5. FAQ ===== */}
+      <FAQ />
+
+      {/* ===== 6. GARANTIES ===== */}
+      <section className="py-10 bg-blue-700 text-white">
+        <div className="max-w-5xl mx-auto px-4">
+          <h2 className="text-2xl font-bold text-center mb-1">
+            Nos engagements
+          </h2>
+          <p className="text-sm text-blue-200 text-center mb-8">
+            La qualité de service que vous méritez
+          </p>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+            {guarantees.map((g) => (
+              <div
+                key={g.title}
+                className="flex flex-col items-center text-center gap-3 bg-white/10 rounded-2xl p-5 border border-white/20"
+              >
+                <span className="text-4xl" aria-hidden="true">{g.icon}</span>
+                <h3 className="font-bold text-sm leading-snug">{g.title}</h3>
+                <p className="text-xs text-blue-100 leading-relaxed">{g.description}</p>
+              </div>
             ))}
           </div>
         </div>

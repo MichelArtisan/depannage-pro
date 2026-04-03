@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import CrmNav from '@/components/CrmNav'
 
 interface Stats {
   total_visitors: number
@@ -15,137 +16,177 @@ interface Stats {
   visitors_by_device: { device: string; count: number }[]
 }
 
-const deviceIcon: Record<string, string> = { mobile: '📱', desktop: '💻', tablet: '📟' }
+const S: React.CSSProperties = {
+  display: 'flex', minHeight: '100vh',
+}
+
+const card: React.CSSProperties = {
+  background: 'rgba(255,255,255,0.04)',
+  border: '1px solid rgba(255,255,255,0.08)',
+  borderRadius: '16px',
+  padding: '24px',
+  backdropFilter: 'blur(10px)',
+}
 
 export default function Dashboard() {
   const [stats, setStats] = useState<Stats | null>(null)
   const router = useRouter()
 
   useEffect(() => {
-    fetch('/api/crm/stats')
-      .then(r => {
-        if (r.status === 401) { router.push('/crm'); return null }
-        return r.json()
-      })
-      .then(d => d && setStats(d))
+    fetch('/api/crm/stats').then(r => {
+      if (r.status === 401) { router.push('/crm'); return null }
+      return r.json()
+    }).then(d => d && setStats(d))
   }, [router])
 
-  async function logout() {
-    await fetch('/api/crm/logout', { method: 'POST' })
-    router.push('/crm')
-  }
-
-  if (!stats) return <div className="min-h-screen flex items-center justify-center text-gray-500">Chargement...</div>
+  if (!stats) return (
+    <div style={S}>
+      <CrmNav />
+      <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(255,255,255,0.3)', fontSize: '14px' }}>
+        Chargement...
+      </div>
+    </div>
+  )
 
   const maxClicks = Math.max(...stats.clicks_by_day.map(d => d.count), 1)
+  const deviceIcons: Record<string, string> = { mobile: '📱', desktop: '💻', tablet: '📟' }
+
+  const statCards = [
+    { label: 'Visiteurs total', value: stats.total_visitors, icon: '👥', color: '#6366f1', glow: 'rgba(99,102,241,0.3)' },
+    { label: 'Clics total', value: stats.total_clicks, icon: '⚡', color: '#8b5cf6', glow: 'rgba(139,92,246,0.3)' },
+    { label: "Visiteurs aujourd'hui", value: stats.today_visitors, icon: '📅', color: '#06b6d4', glow: 'rgba(6,182,212,0.3)' },
+    { label: "Clics aujourd'hui", value: stats.today_clicks, icon: '🔥', color: '#f59e0b', glow: 'rgba(245,158,11,0.3)' },
+  ]
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      {/* Navbar */}
-      <nav className="bg-gray-900 text-white px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-6">
-          <span className="font-bold text-lg">📊 CRM</span>
-          <Link href="/crm/dashboard" className="text-blue-300 text-sm font-medium">Dashboard</Link>
-          <Link href="/crm/visitors" className="text-gray-300 hover:text-white text-sm">Visiteurs</Link>
-          <Link href="/crm/clicks" className="text-gray-300 hover:text-white text-sm">Clics</Link>
-          <Link href="/crm/carte" className="text-gray-300 hover:text-white text-sm">🗺️ Carte</Link>
+    <div style={S}>
+      <CrmNav />
+      <main style={{ flex: 1, padding: '32px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '24px' }}>
+
+        {/* Header */}
+        <div>
+          <h1 style={{ margin: 0, fontSize: '24px', fontWeight: 700, color: '#fff' }}>Dashboard</h1>
+          <p style={{ margin: '4px 0 0', color: 'rgba(255,255,255,0.35)', fontSize: '13px' }}>Vue d'ensemble de ton trafic</p>
         </div>
-        <button onClick={logout} className="text-gray-400 hover:text-white text-sm">Déconnexion</button>
-      </nav>
 
-      <main className="max-w-6xl mx-auto px-4 py-8 space-y-6">
-
-        {/* Stats cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[
-            { label: 'Visiteurs total', value: stats.total_visitors, icon: '👥', color: 'bg-blue-500' },
-            { label: "Clics total", value: stats.total_clicks, icon: '🖱️', color: 'bg-purple-500' },
-            { label: "Visiteurs aujourd'hui", value: stats.today_visitors, icon: '📅', color: 'bg-green-500' },
-            { label: "Clics aujourd'hui", value: stats.today_clicks, icon: '⚡', color: 'bg-orange-500' },
-          ].map(card => (
-            <div key={card.label} className="bg-white rounded-2xl p-5 shadow-sm flex items-center gap-4">
-              <div className={`${card.color} text-white text-2xl w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0`}>
-                {card.icon}
-              </div>
+        {/* Stat cards */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px' }}>
+          {statCards.map(c => (
+            <div key={c.label} style={{ ...card, display: 'flex', alignItems: 'center', gap: '16px' }}>
+              <div style={{
+                width: '48px', height: '48px', borderRadius: '14px', flexShrink: 0,
+                background: `${c.color}22`,
+                border: `1px solid ${c.color}44`,
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                fontSize: '20px',
+                boxShadow: `0 0 20px ${c.glow}`,
+              }}>{c.icon}</div>
               <div>
-                <div className="text-2xl font-bold text-gray-900">{card.value}</div>
-                <div className="text-xs text-gray-500">{card.label}</div>
+                <div style={{ fontSize: '28px', fontWeight: 800, color: '#fff', lineHeight: 1 }}>{c.value}</div>
+                <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.35)', marginTop: '4px' }}>{c.label}</div>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {/* Top clics */}
-          <div className="bg-white rounded-2xl p-6 shadow-sm">
-            <h2 className="font-bold text-gray-900 mb-4">🏆 Top 10 éléments cliqués</h2>
-            <div className="space-y-2">
-              {stats.top_clicks.length === 0 && <p className="text-gray-400 text-sm">Aucun clic enregistré</p>}
-              {stats.top_clicks.map((c, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  <span className="text-xs text-gray-400 w-5 text-right">{i + 1}</span>
-                  <div className="flex-1 min-w-0">
-                    <div className="text-sm font-medium text-gray-800 truncate">{c.element_text || c.element}</div>
-                    <div className="text-xs text-gray-400 truncate">{c.element}</div>
-                  </div>
-                  <span className="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-0.5 rounded-full flex-shrink-0">
-                    {c.count}x
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
+        {/* Graphique + Top clics */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
 
-          {/* Clics 7 derniers jours */}
-          <div className="bg-white rounded-2xl p-6 shadow-sm">
-            <h2 className="font-bold text-gray-900 mb-4">📈 Clics — 7 derniers jours</h2>
+          {/* Graphique 7 jours */}
+          <div style={card}>
+            <div style={{ marginBottom: '20px' }}>
+              <div style={{ fontSize: '14px', fontWeight: 600, color: '#fff' }}>Activité — 7 derniers jours</div>
+              <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.3)', marginTop: '2px' }}>Nombre de clics par jour</div>
+            </div>
             {stats.clicks_by_day.length === 0
-              ? <p className="text-gray-400 text-sm">Aucune donnée</p>
-              : <div className="flex items-end gap-2 h-32">
+              ? <div style={{ color: 'rgba(255,255,255,0.2)', fontSize: '13px', textAlign: 'center', padding: '40px 0' }}>Pas encore de données</div>
+              : <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px', height: '120px' }}>
                 {stats.clicks_by_day.map((d, i) => (
-                  <div key={i} className="flex-1 flex flex-col items-center gap-1">
-                    <span className="text-xs text-gray-500">{d.count}</span>
-                    <div
-                      className="w-full bg-blue-500 rounded-t-md"
-                      style={{ height: `${(d.count / maxClicks) * 100}%`, minHeight: '4px' }}
-                    />
-                    <span className="text-xs text-gray-400 rotate-0">{d.day.slice(5)}</span>
+                  <div key={i} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', height: '100%', justifyContent: 'flex-end' }}>
+                    <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.4)' }}>{d.count}</span>
+                    <div style={{
+                      width: '100%',
+                      height: `${Math.max((d.count / maxClicks) * 80, 4)}px`,
+                      background: 'linear-gradient(180deg, #6366f1, #8b5cf6)',
+                      borderRadius: '6px 6px 3px 3px',
+                      boxShadow: '0 0 10px rgba(99,102,241,0.3)',
+                    }} />
+                    <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.3)' }}>{d.day.slice(5)}</span>
                   </div>
                 ))}
               </div>
             }
           </div>
 
-          {/* Pays */}
-          <div className="bg-white rounded-2xl p-6 shadow-sm">
-            <h2 className="font-bold text-gray-900 mb-4">🌍 Visiteurs par pays</h2>
-            <div className="space-y-2">
-              {stats.visitors_by_country.length === 0 && <p className="text-gray-400 text-sm">Aucune donnée</p>}
-              {stats.visitors_by_country.map((c, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  <span className="text-sm text-gray-700 flex-1">{c.country}</span>
-                  <span className="bg-gray-100 text-gray-600 text-xs font-bold px-2 py-0.5 rounded-full">{c.count}</span>
-                </div>
-              ))}
+          {/* Top clics */}
+          <div style={card}>
+            <div style={{ marginBottom: '20px' }}>
+              <div style={{ fontSize: '14px', fontWeight: 600, color: '#fff' }}>Top éléments cliqués</div>
+              <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.3)', marginTop: '2px' }}>Les boutons les plus populaires</div>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {stats.top_clicks.length === 0 && <div style={{ color: 'rgba(255,255,255,0.2)', fontSize: '13px' }}>Aucun clic enregistré</div>}
+              {stats.top_clicks.slice(0, 6).map((c, i) => {
+                const max = stats.top_clicks[0]?.count || 1
+                return (
+                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <span style={{ color: 'rgba(255,255,255,0.25)', fontSize: '11px', width: '16px', textAlign: 'right' }}>{i + 1}</span>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.8)', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {c.element_text || c.element}
+                      </div>
+                      <div style={{ marginTop: '4px', height: '3px', borderRadius: '2px', background: 'rgba(255,255,255,0.06)' }}>
+                        <div style={{ height: '100%', width: `${(c.count / max) * 100}%`, background: 'linear-gradient(90deg, #6366f1, #8b5cf6)', borderRadius: '2px' }} />
+                      </div>
+                    </div>
+                    <span style={{
+                      background: 'rgba(99,102,241,0.15)', border: '1px solid rgba(99,102,241,0.3)',
+                      color: '#a5b4fc', fontSize: '11px', fontWeight: 700,
+                      padding: '2px 8px', borderRadius: '20px', flexShrink: 0,
+                    }}>{c.count}x</span>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Pays + Appareils */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+          <div style={card}>
+            <div style={{ fontSize: '14px', fontWeight: 600, color: '#fff', marginBottom: '16px' }}>🌍 Visiteurs par pays</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {stats.visitors_by_country.length === 0 && <div style={{ color: 'rgba(255,255,255,0.2)', fontSize: '13px' }}>Aucune donnée</div>}
+              {stats.visitors_by_country.map((c, i) => {
+                const max = stats.visitors_by_country[0]?.count || 1
+                return (
+                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.7)', flex: 1 }}>{c.country}</span>
+                    <div style={{ width: '80px', height: '3px', borderRadius: '2px', background: 'rgba(255,255,255,0.06)' }}>
+                      <div style={{ height: '100%', width: `${(c.count / max) * 100}%`, background: '#06b6d4', borderRadius: '2px' }} />
+                    </div>
+                    <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.4)', width: '24px', textAlign: 'right' }}>{c.count}</span>
+                  </div>
+                )
+              })}
             </div>
           </div>
 
-          {/* Appareils */}
-          <div className="bg-white rounded-2xl p-6 shadow-sm">
-            <h2 className="font-bold text-gray-900 mb-4">📱 Appareils utilisés</h2>
-            <div className="space-y-3">
-              {stats.visitors_by_device.length === 0 && <p className="text-gray-400 text-sm">Aucune donnée</p>}
+          <div style={card}>
+            <div style={{ fontSize: '14px', fontWeight: 600, color: '#fff', marginBottom: '16px' }}>📱 Appareils</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              {stats.visitors_by_device.length === 0 && <div style={{ color: 'rgba(255,255,255,0.2)', fontSize: '13px' }}>Aucune donnée</div>}
               {stats.visitors_by_device.map((d, i) => {
                 const total = stats.visitors_by_device.reduce((s, x) => s + x.count, 0)
                 const pct = Math.round((d.count / total) * 100)
                 return (
-                  <div key={i} className="space-y-1">
-                    <div className="flex justify-between text-sm">
-                      <span>{deviceIcon[d.device] || '💻'} {d.device}</span>
-                      <span className="text-gray-500">{d.count} ({pct}%)</span>
+                  <div key={i}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
+                      <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.7)' }}>{deviceIcons[d.device] || '💻'} {d.device}</span>
+                      <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.4)' }}>{d.count} · {pct}%</span>
                     </div>
-                    <div className="w-full bg-gray-100 rounded-full h-2">
-                      <div className="bg-blue-500 h-2 rounded-full" style={{ width: `${pct}%` }} />
+                    <div style={{ height: '4px', borderRadius: '2px', background: 'rgba(255,255,255,0.06)' }}>
+                      <div style={{ height: '100%', width: `${pct}%`, background: 'linear-gradient(90deg, #8b5cf6, #6366f1)', borderRadius: '2px' }} />
                     </div>
                   </div>
                 )
@@ -154,14 +195,21 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="flex gap-4">
-          <Link href="/crm/visitors" className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl transition-colors">
-            Voir tous les visiteurs →
-          </Link>
-          <Link href="/crm/clicks" className="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-6 py-3 rounded-xl transition-colors">
-            Voir tous les clics →
-          </Link>
+        {/* Liens rapides */}
+        <div style={{ display: 'flex', gap: '12px' }}>
+          <Link href="/crm/visitors" style={{
+            background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+            border: 'none', borderRadius: '12px', padding: '12px 20px',
+            color: '#fff', fontWeight: 600, fontSize: '13px',
+            textDecoration: 'none', boxShadow: '0 0 20px rgba(99,102,241,0.3)',
+          }}>Voir les visiteurs →</Link>
+          <Link href="/crm/carte" style={{
+            background: 'rgba(6,182,212,0.15)', border: '1px solid rgba(6,182,212,0.3)',
+            borderRadius: '12px', padding: '12px 20px',
+            color: '#22d3ee', fontWeight: 600, fontSize: '13px', textDecoration: 'none',
+          }}>🗺️ Ouvrir la carte →</Link>
         </div>
+
       </main>
     </div>
   )
