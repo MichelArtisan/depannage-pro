@@ -58,6 +58,7 @@ export default function VisitorsPage() {
           <Link href="/crm/dashboard" className="text-gray-300 hover:text-white text-sm">Dashboard</Link>
           <Link href="/crm/visitors" className="text-blue-300 text-sm font-medium">Visiteurs</Link>
           <Link href="/crm/clicks" className="text-gray-300 hover:text-white text-sm">Clics</Link>
+          <Link href="/crm/carte" className="text-gray-300 hover:text-white text-sm">🗺️ Carte</Link>
         </div>
         <button onClick={logout} className="text-gray-400 hover:text-white text-sm">Déconnexion</button>
       </nav>

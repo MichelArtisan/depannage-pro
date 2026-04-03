@@ -22,7 +22,10 @@ db.exec(`
     referrer TEXT DEFAULT '',
     first_visit DATETIME DEFAULT CURRENT_TIMESTAMP,
     last_visit DATETIME DEFAULT CURRENT_TIMESTAMP,
-    visit_count INTEGER DEFAULT 1
+    visit_count INTEGER DEFAULT 1,
+    lat REAL DEFAULT NULL,
+    lng REAL DEFAULT NULL,
+    geo_accuracy REAL DEFAULT NULL
   );
 
   CREATE TABLE IF NOT EXISTS page_views (

@@ -48,6 +48,7 @@ export default function Dashboard() {
           <Link href="/crm/dashboard" className="text-blue-300 text-sm font-medium">Dashboard</Link>
           <Link href="/crm/visitors" className="text-gray-300 hover:text-white text-sm">Visiteurs</Link>
           <Link href="/crm/clicks" className="text-gray-300 hover:text-white text-sm">Clics</Link>
+          <Link href="/crm/carte" className="text-gray-300 hover:text-white text-sm">🗺️ Carte</Link>
         </div>
         <button onClick={logout} className="text-gray-400 hover:text-white text-sm">Déconnexion</button>
       </nav>

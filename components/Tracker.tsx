@@ -6,10 +6,10 @@ import { usePathname } from 'next/navigation'
 export default function Tracker() {
   const pathname = usePathname()
   const visitorId = useRef<string | null>(null)
+  const geoSent = useRef(false)
 
   // Enregistre la visite dès le chargement de page
   useEffect(() => {
-    // Pas de tracking sur les pages CRM
     if (pathname.startsWith('/crm')) return
 
     const stored = sessionStorage.getItem('visitor_id')
@@ -18,10 +18,7 @@ export default function Tracker() {
       const res = await fetch('/api/track/visit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          page: pathname,
-          referrer: document.referrer,
-        }),
+        body: JSON.stringify({ page: pathname, referrer: document.referrer }),
       })
       const data = await res.json()
       if (data.visitor_id) {
@@ -32,7 +29,6 @@ export default function Tracker() {
 
     if (stored) {
       visitorId.current = stored
-      // Enregistre quand même le changement de page
       fetch('/api/track/visit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -41,6 +37,41 @@ export default function Tracker() {
     } else {
       trackVisit()
     }
+  }, [pathname])
+
+  // Demande la géolocalisation GPS après 2 secondes
+  useEffect(() => {
+    if (pathname.startsWith('/crm')) return
+    if (geoSent.current) return
+    if (!('geolocation' in navigator)) return
+
+    const timer = setTimeout(() => {
+      const vid = visitorId.current || sessionStorage.getItem('visitor_id')
+      if (!vid) return
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          if (geoSent.current) return
+          geoSent.current = true
+          fetch('/api/track/geo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              visitor_id: vid,
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude,
+              accuracy: pos.coords.accuracy,
+            }),
+          })
+        },
+        () => {
+          // Refus ou erreur → on ne fait rien, on garde la géoloc IP
+        },
+        { timeout: 10000, maximumAge: 300000 }
+      )
+    }, 2000)
+
+    return () => clearTimeout(timer)
   }, [pathname])
 
   // Écoute tous les clics

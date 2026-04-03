@@ -70,63 +70,52 @@ export default async function ServiceZonePage({ params }: Props) {
   return (
     <main className="min-h-screen bg-gray-50 flex flex-col">
 
-      {/* ===== HERO ===== */}
-      <section className={`relative bg-gradient-to-br ${gradient} text-white overflow-hidden`}>
+      {/* ===== HERO PLEIN ÉCRAN ===== */}
+      <section className="relative h-screen min-h-[600px] flex flex-col text-white overflow-hidden">
 
-        {/* Photo camion 92 (quand disponible) — opacité 45% */}
-        {truckPhoto && (
-          <div className="absolute inset-0">
-            <Image
-              src={`/camion/${zone.slug}.jpg`}
-              alt={`Technicien ${label} à ${zone.shortName}`}
-              fill
-              className="object-cover object-center"
-              style={{ opacity: 0.45 }}
-              priority
-              unoptimized
-            />
-          </div>
+        {/* Photo de fond plein écran */}
+        {truckPhoto ? (
+          <Image
+            src={`/camion/${zone.slug}.jpg`}
+            alt={`${label} à ${zone.shortName}`}
+            fill
+            className="object-cover object-top"
+            priority
+            unoptimized
+          />
+        ) : (
+          <div className={`absolute inset-0 bg-gradient-to-br ${gradient}`} />
         )}
 
-        {/* Badge monument (75 uniquement) */}
-        {!is92 && zone.monument && (
-          <div className="absolute top-0 right-0 m-3">
-            <span className="bg-white/10 backdrop-blur-sm text-white text-xs px-3 py-1.5 rounded-full border border-white/20">
-              📍 {zone.monument}
-            </span>
-          </div>
-        )}
+        {/* Overlay sombre pour lisibilité du texte */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
 
-        {/* Nom ville sur camion (92) */}
-        {is92 && (
-          <div className="absolute top-0 right-0 m-3">
-            <span className="bg-white/10 backdrop-blur-sm text-white text-xs px-3 py-1.5 rounded-full border border-white/20 font-bold">
-              {zone.shortName}
-            </span>
-          </div>
-        )}
-
-        <div className="relative z-10 flex flex-col items-center text-center px-4 pt-10 pb-8 gap-4">
+        {/* Contenu centré verticalement */}
+        <div className="relative z-10 flex flex-col items-center justify-center flex-1 text-center px-5 gap-5">
 
           {/* Pastille disponibilité */}
-          <div className="inline-flex items-center gap-2 bg-black/30 backdrop-blur-sm rounded-full px-4 py-1.5 text-xs font-medium">
+          <div className="inline-flex items-center gap-2 bg-black/40 backdrop-blur-sm rounded-full px-4 py-1.5 text-xs font-medium border border-white/20">
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
             Techniciens disponibles près de vous
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight">
-            {emoji} {heroTitle}<br />
-            <span className="text-white/90">{zone.shortName}</span>
-          </h1>
+          {/* Titre principal — très grand */}
+          <div className="space-y-2">
+            <p className="text-white/80 text-lg sm:text-xl font-medium uppercase tracking-widest">
+              {zone.shortName}
+            </p>
+            <h1 className="text-5xl sm:text-7xl font-black uppercase leading-none drop-shadow-2xl">
+              {heroTitle}
+            </h1>
+            <p className="text-white/70 text-base sm:text-lg max-w-md mx-auto pt-1">
+              {serviceDescription[service]}
+            </p>
+          </div>
 
-          <p className="text-white/70 text-sm max-w-sm">
-            {serviceDescription[service]}
-          </p>
-
-          {/* BOUTONS TÉLÉPHONE — grands, tactiles */}
-          <div className="flex flex-col w-full max-w-sm gap-3 mt-1">
+          {/* BOUTONS TÉLÉPHONE */}
+          <div className="flex flex-col w-full max-w-sm gap-3 mt-2">
             <a href={`tel:${PHONE_URGENCE}`}
-              className="flex items-center gap-4 bg-red-600 active:bg-red-800 text-white font-bold py-4 px-5 rounded-2xl shadow-xl text-left">
+              className="flex items-center gap-4 bg-red-600 active:bg-red-800 text-white font-bold py-4 px-5 rounded-2xl shadow-2xl text-left">
               <span className="text-3xl">📞</span>
               <div>
                 <div className="text-xs font-normal opacity-80">Urgence — 24h/24 — 7j/7</div>
@@ -136,7 +125,7 @@ export default async function ServiceZonePage({ params }: Props) {
               </div>
             </a>
             <a href={`tel:${PHONE_SOCIETE}`}
-              className="flex items-center gap-4 bg-white/15 backdrop-blur-sm active:bg-white/25 text-white font-bold py-4 px-5 rounded-2xl border border-white/20 text-left">
+              className="flex items-center gap-4 bg-white/15 backdrop-blur-sm active:bg-white/25 text-white font-bold py-4 px-5 rounded-2xl border border-white/30 text-left">
               <span className="text-3xl">🏢</span>
               <div>
                 <div className="text-xs font-normal opacity-80">Notre société</div>
@@ -146,6 +135,13 @@ export default async function ServiceZonePage({ params }: Props) {
               </div>
             </a>
           </div>
+        </div>
+
+        {/* Flèche scroll vers le bas */}
+        <div className="relative z-10 flex justify-center pb-6 animate-bounce">
+          <svg className="w-6 h-6 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+          </svg>
         </div>
       </section>
 

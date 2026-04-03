@@ -61,7 +61,7 @@ const CITIES = [
 ]
 
 function buildPrompt(city) {
-  return `Cinematic photorealistic photo: a cheerful male French technician in navy blue professional work uniform with tool belt, standing confidently next to a clean white utility van parked on a dramatic rocky cliff or elevated vantage point at golden hour. The white van clearly shows "${city.service.toUpperCase()} ${city.name.toUpperCase()}" painted in bold navy blue block letters on its side panel. Breathtaking panoramic aerial view of ${city.name} and ${city.landmark} stretching behind them, with the Paris skyline and Eiffel Tower visible in the far distance under a warm sunset sky. Professional photography, sharp focus, wide angle, 16:9 landscape format, ultra detailed, 4k.`
+  return `Stunning aerial drone panoramic view of ${city.name}, a city in the western suburbs of Paris, France. Wide cityscape showing the rooftops, streets, buildings and neighborhoods of ${city.name} at golden hour sunset. Warm orange and golden light, beautiful sky with soft clouds, photorealistic, professional drone photography, ultra wide angle, 16:9 landscape format, sharp focus, 4k, no people, no text.`
 }
 
 async function callReplicate(prompt) {
@@ -130,20 +130,33 @@ async function main() {
       continue
     }
 
-    try {
-      process.stdout.write(`⏳ ${city.name} (${city.service})… `)
-      const prompt = buildPrompt(city)
-      const imageUrl = await callReplicate(prompt)
-      await downloadImage(imageUrl, dest)
-      console.log(`✅`)
-      done++
-    } catch (err) {
-      console.log(`❌ ERREUR : ${err.message}`)
-      failed++
+    let attempts = 0
+    let success = false
+    while (attempts < 5 && !success) {
+      try {
+        process.stdout.write(`⏳ ${city.name}… `)
+        const prompt = buildPrompt(city)
+        const imageUrl = await callReplicate(prompt)
+        await downloadImage(imageUrl, dest)
+        console.log(`✅`)
+        done++
+        success = true
+      } catch (err) {
+        attempts++
+        if (err.message.includes('429') && attempts < 5) {
+          const wait = 12000 * attempts
+          console.log(`⏸ rate limit, attente ${wait/1000}s…`)
+          await new Promise(r => setTimeout(r, wait))
+        } else {
+          console.log(`❌ ${err.message}`)
+          failed++
+          break
+        }
+      }
     }
 
-    // Petite pause entre chaque appel
-    await new Promise(r => setTimeout(r, 1000))
+    // Pause fixe entre chaque image
+    await new Promise(r => setTimeout(r, 11000))
   }
 
   console.log(`\n📊 Résultat : ${done} générées, ${failed} échouées`)
