@@ -1,65 +1,52 @@
-import Image from "next/image";
+import Link from 'next/link'
+import { PHONE_URGENCE_DISPLAY, PHONE_SOCIETE_DISPLAY, PHONE_URGENCE, PHONE_SOCIETE } from '@/data/config'
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="min-h-screen bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-white flex flex-col items-center justify-center px-4 py-16">
+      <div className="max-w-2xl w-full text-center space-y-8">
+        <div className="space-y-3">
+          <h1 className="text-4xl sm:text-5xl font-bold leading-tight">
+            Dépannage Pro<br />
+            <span className="text-blue-300">Paris & Hauts-de-Seine</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-blue-200 text-lg">
+            Serrurier · Plombier · Électricien — Intervention rapide 24h/24
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href={`tel:${PHONE_URGENCE}`}
+            className="flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white font-bold py-4 px-8 rounded-2xl text-xl transition-colors shadow-xl"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
+            📞 {PHONE_URGENCE_DISPLAY}
           </a>
           <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href={`tel:${PHONE_SOCIETE}`}
+            className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold py-4 px-8 rounded-2xl text-xl transition-colors"
           >
-            Documentation
+            🏢 {PHONE_SOCIETE_DISPLAY}
           </a>
         </div>
-      </main>
-    </div>
-  );
+
+        <div className="grid grid-cols-3 gap-4 pt-4">
+          {[
+            { emoji: '🔐', label: 'Serrurier', service: 'serrurier' },
+            { emoji: '🔧', label: 'Plombier', service: 'plombier' },
+            { emoji: '⚡', label: 'Électricien', service: 'electricien' },
+          ].map(({ emoji, label, service }) => (
+            <Link
+              key={service}
+              href={`/${service}/paris-1er`}
+              className="bg-white/10 hover:bg-white/20 rounded-2xl p-6 text-center transition-colors"
+            >
+              <div className="text-4xl mb-2">{emoji}</div>
+              <div className="font-semibold">{label}</div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </main>
+  )
 }

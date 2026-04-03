@@ -1,0 +1,131 @@
+========================================================
+PROMPTS GEMINI — PHOTOS HÉRO VILLES 92
+Copie-colle chaque prompt dans Gemini Image
+Nomme chaque image avec le nom indiqué (ex: antony.jpg)
+et place-la dans le dossier : public/camion/
+========================================================
+
+TEMPLATE DE BASE :
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt,
+standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point.
+The van has "[SERVICE] [VILLE]" written in bold blue letters on the side, and the partial phone number "95-67-XXXX".
+Panoramic aerial view of [VILLE] and greater Paris visible in background, Eiffel Tower in the distance.
+Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+========================================================
+VILLES DU 92 — PROMPTS INDIVIDUELS
+========================================================
+
+📁 antony.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "SERRURIER ANTONY" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Antony and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 asnieres-sur-seine.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "PLOMBIER ASNIÈRES" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Asnières-sur-Seine and the Seine river visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 bagneux.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "ÉLECTRICIEN BAGNEUX" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Bagneux and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 bois-colombes.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "SERRURIER BOIS-COLOMBES" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Bois-Colombes and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 boulogne-billancourt.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "PLOMBIER BOULOGNE" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Boulogne-Billancourt with the Seine river and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 bourg-la-reine.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "SERRURIER BOURG-LA-REINE" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Bourg-la-Reine and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 chatenay-malabry.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "ÉLECTRICIEN CHÂTENAY" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Châtenay-Malabry and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 chatillon.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "PLOMBIER CHÂTILLON" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Châtillon and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 chaville.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "SERRURIER CHAVILLE" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Chaville with forest of Fausses-Reposes and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 clamart.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "ÉLECTRICIEN CLAMART" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Clamart and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 clichy.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "PLOMBIER CLICHY" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Clichy and the Seine river with greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 colombes.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "SERRURIER COLOMBES" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Colombes and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 courbevoie.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "ÉLECTRICIEN COURBEVOIE" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Courbevoie with La Défense skyscrapers and Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 fontenay-aux-roses.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "PLOMBIER FONTENAY" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Fontenay-aux-Roses and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 garches.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "SERRURIER GARCHES" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Garches and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 gennevilliers.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "PLOMBIER GENNEVILLIERS" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Gennevilliers harbor and the Seine river with Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 issy-les-moulineaux.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "ÉLECTRICIEN ISSY" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Issy-les-Moulineaux and Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 la-garenne-colombes.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "SERRURIER LA GARENNE" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of La Garenne-Colombes and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 le-plessis-robinson.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "PLOMBIER LE PLESSIS" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Le Plessis-Robinson and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 levallois-perret.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "ÉLECTRICIEN LEVALLOIS" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Levallois-Perret and Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 malakoff.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "SERRURIER MALAKOFF" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Malakoff and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 marnes-la-coquette.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "PLOMBIER MARNES" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Marnes-la-Coquette with Versailles forest and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 meudon.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point overlooking the city from the famous Meudon terrace. The van has "ÉLECTRICIEN MEUDON" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Spectacular panoramic view of the Seine river and Paris skyline visible in background, Eiffel Tower prominent in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 montrouge.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "SERRURIER MONTROUGE" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Montrouge and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 nanterre.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "PLOMBIER NANTERRE" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Nanterre with La Défense skyscrapers and Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 neuilly-sur-seine.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "ÉLECTRICIEN NEUILLY" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Neuilly-sur-Seine and Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 puteaux.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "SERRURIER PUTEAUX" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Puteaux with La Défense towers and the Seine river visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 rueil-malmaison.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "PLOMBIER RUEIL" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Rueil-Malmaison and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 saint-cloud.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point in the park of Saint-Cloud. The van has "ÉLECTRICIEN SAINT-CLOUD" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Spectacular panoramic view of the Seine river and Paris skyline visible in background, Eiffel Tower prominent in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 sceaux.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "SERRURIER SCEAUX" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Sceaux with its castle park and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 suresnes.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point on Mont Valérien hill. The van has "PLOMBIER SURESNES" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Spectacular panoramic view of Suresnes, the Seine river and Paris skyline visible in background, Eiffel Tower prominent in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 vanves.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "ÉLECTRICIEN VANVES" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Vanves and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 vaucresson.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "SERRURIER VAUCRESSON" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Vaucresson and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 ville-davray.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "PLOMBIER VILLE-D'AVRAY" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Ville-d'Avray with its ponds and greater Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+📁 villeneuve-la-garenne.jpg
+Photorealistic professional photo: a smiling male technician in navy blue work uniform with tool belt, standing proudly next to a white utility van on a dramatic rocky cliff or high vantage point. The van has "ÉLECTRICIEN VILLENEUVE" written in bold blue letters on the side, and the partial phone number "95-67-XXXX". Panoramic aerial view of Villeneuve-la-Garenne and the Seine river with Paris visible in background, Eiffel Tower in the distance. Golden hour warm sunlight, wide angle shot, sharp focus, cinematic quality.
+
+========================================================
+INSTRUCTIONS :
+1. Copie chaque prompt dans Gemini (gemini.google.com)
+2. Génère l'image
+3. Télécharge-la et renomme-la exactement comme indiqué (ex: antony.jpg)
+4. Place tous les fichiers dans : depannage-pro/public/camion/
+5. L'image apparaît automatiquement sur la page correspondante
+========================================================
