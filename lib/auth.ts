@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken'
 
-const SECRET = process.env.JWT_SECRET || 'changeme-secret-key'
+const SECRET = process.env['JWT_SECRET'] || 'changeme-secret-key'
 
 export function signToken(username: string) {
   return jwt.sign({ username }, SECRET, { expiresIn: '7d' })
