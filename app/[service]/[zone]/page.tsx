@@ -848,7 +848,7 @@ export default async function ServiceZonePage({ params }: Props) {
       </div>
 
       <footer className="text-center py-4 text-xs text-gray-400 bg-gray-100 pb-20 sm:pb-4">
-        © {new Date().getFullYear()} Dépannage Pro — {label} {zone.name}
+        © {new Date().getFullYear()} Dépannage Pro — {label} {zone.nom}
       </footer>
     </main>
   )
