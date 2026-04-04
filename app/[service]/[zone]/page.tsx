@@ -11,6 +11,7 @@ import Reviews from '@/components/Reviews'
 import FAQ from '@/components/FAQ'
 import IntroAnimation from '@/components/IntroAnimation'
 import { getCommune, getSatelliteUrl, getCityPhoto } from '@/lib/getCommune'
+import { getCityAIPhoto } from '@/lib/getCityAIPhoto'
 import fs from 'fs'
 import path from 'path'
 
@@ -136,12 +137,12 @@ export default async function ServiceZonePage({ params }: Props) {
   const is92 = zone.department === '92'
   const gradient = is92 ? (city92Colors[zone.slug] ?? 'from-blue-900 to-blue-700') : (zone.heroGradient ?? 'from-blue-900 to-blue-700')
 
-  // Photo : camion local si dispo, sinon Pexels, sinon satellite
+  // Photo : camion local si dispo, sinon IA Replicate (FLUX), sinon Pexels
   const truckPhoto = hasTruckPhoto(zone.slug)
   const truckPhotoSrc = truckPhoto ? `/camion/${zone.slug}.jpg` : null
-  const pexelsUrl = !truckPhoto ? await getCityPhoto(zone.nom) : null
-  const satelliteUrl = !truckPhoto && !pexelsUrl ? getSatelliteUrl(zone.lat, zone.lng) : null
-  const heroPhoto = truckPhotoSrc ?? pexelsUrl ?? satelliteUrl
+  const aiPhoto = !truckPhoto ? await getCityAIPhoto(zone.nom, zone.slug) : null
+  const pexelsUrl = !truckPhoto && !aiPhoto ? await getCityPhoto(zone.nom) : null
+  const heroPhoto = truckPhotoSrc ?? aiPhoto ?? pexelsUrl
 
   const cards = serviceCards[service] ?? []
   const bgIcons = serviceBgIcons[service] ?? []

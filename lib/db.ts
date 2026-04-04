@@ -76,4 +76,12 @@ db.exec(`
   );
 `)
 
+db.exec(`
+  CREATE TABLE IF NOT EXISTS city_photos (
+    slug TEXT PRIMARY KEY,
+    url TEXT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  );
+`)
+
 export default db
