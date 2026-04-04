@@ -7,7 +7,16 @@ type FaqItem = {
   answer: string
 }
 
-const FAQ_ITEMS: FaqItem[] = [
+const CERTIFIED: Record<string, string> = {
+  serrurier:
+    "Tous nos serruriers sont titulaires de la carte professionnelle obligatoire délivrée par la préfecture, et disposent d'une assurance responsabilité civile professionnelle. Ils sont formés aux techniques d'ouverture sans dommage et aux normes de sécurité en vigueur. Nos attestations sont disponibles sur demande.",
+  plombier:
+    "Tous nos plombiers sont certifiés Qualibat et disposent d'une assurance décennale. Ils sont habilités à intervenir sur les installations gaz, eau froide et eau chaude sanitaire, et respectent les normes DTU en vigueur. Nos attestations sont disponibles sur demande.",
+  electricien:
+    "Tous nos électriciens sont certifiés QUALIFELEC et détiennent l'habilitation électrique obligatoire. Ils interviennent dans le respect de la norme NF C 15-100 et sont couverts par une assurance responsabilité civile professionnelle. Nos attestations sont disponibles sur demande.",
+}
+
+const BASE_ITEMS: FaqItem[] = [
   {
     question: 'Combien coûte une intervention ?',
     answer:
@@ -25,8 +34,7 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: 'Êtes-vous certifiés ?',
-    answer:
-      "Tous nos techniciens sont qualifiés et disposent des certifications nécessaires à leur métier : carte professionnelle pour les serruriers, qualification RGE pour les électriciens, et Qualibat pour les plombiers. Nos attestations sont disponibles sur demande.",
+    answer: '', // rempli dynamiquement
   },
   {
     question: 'Acceptez-vous les assurances ?',
@@ -35,8 +43,14 @@ const FAQ_ITEMS: FaqItem[] = [
   },
 ]
 
-export default function FAQ() {
+export default function FAQ({ service = 'serrurier' }: { service?: string }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
+
+  const items = BASE_ITEMS.map(item =>
+    item.question === 'Êtes-vous certifiés ?'
+      ? { ...item, answer: CERTIFIED[service] ?? CERTIFIED.serrurier }
+      : item
+  )
 
   function toggle(index: number) {
     setOpenIndex(prev => (prev === index ? null : index))
@@ -49,11 +63,11 @@ export default function FAQ() {
           Questions fréquentes
         </h2>
         <p className="text-sm text-gray-500 text-center mb-7">
-          Tout ce que vous devez savoir avant d'appeler
+          Tout ce que vous devez savoir avant d&apos;appeler
         </p>
 
         <div className="flex flex-col gap-2">
-          {FAQ_ITEMS.map((item, index) => {
+          {items.map((item, index) => {
             const isOpen = openIndex === index
             return (
               <div
@@ -74,18 +88,8 @@ export default function FAQ() {
                     }`}
                     aria-hidden="true"
                   >
-                    <svg
-                      className="w-3.5 h-3.5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2.5}
-                        d="M19 9l-7 7-7-7"
-                      />
+                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
                     </svg>
                   </span>
                 </button>

@@ -45,4 +45,35 @@ db.exec(`
   );
 `)
 
+db.exec(`
+  CREATE TABLE IF NOT EXISTS user_reviews (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ip TEXT NOT NULL,
+    author TEXT NOT NULL,
+    rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5),
+    text TEXT NOT NULL,
+    service TEXT DEFAULT '',
+    zone TEXT DEFAULT '',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    approved INTEGER DEFAULT 0
+  );
+`)
+
+db.exec(`
+  CREATE TABLE IF NOT EXISTS tech_votes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    tech_id INTEGER NOT NULL,
+    ip TEXT NOT NULL,
+    star INTEGER NOT NULL CHECK(star BETWEEN 1 AND 5),
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(tech_id, ip)
+  );
+
+  CREATE TABLE IF NOT EXISTS tech_stats (
+    tech_id INTEGER PRIMARY KEY,
+    total_score REAL NOT NULL,
+    vote_count INTEGER NOT NULL
+  );
+`)
+
 export default db

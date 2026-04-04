@@ -21,9 +21,9 @@ export default function PhoneButtons({ urgenceDisplay, societeDisplay }: Props) 
     <div className="flex flex-col sm:flex-row gap-3 w-full">
       <a
         href={`tel:${PHONE_URGENCE}`}
-        className="flex-1 flex items-center justify-center gap-3 bg-red-600 active:bg-red-800 text-white font-bold py-4 px-5 rounded-2xl text-base shadow-lg"
+        className="btn-appel flex-1 flex items-center justify-center gap-3 text-white font-bold py-4 px-5 rounded-2xl text-base shadow-lg"
       >
-        <span className="text-2xl">📞</span>
+        <span className="phone-ring text-2xl">📞</span>
         <div className="flex flex-col items-start leading-tight">
           <span className="text-xs font-normal opacity-80">Urgence 24h/24</span>
           <span className="text-lg tracking-wide">

@@ -1,0 +1,36 @@
+// Photos choisies manuellement — Wikimedia Commons (licence libre)
+// Format : slug → URL directe haute résolution
+export const zonePhotos: Record<string, string> = {
+  // Paris 75
+  'paris-1er': 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Louvre_Museum_Wikimedia_Commons.jpg/1600px-Louvre_Museum_Wikimedia_Commons.jpg',
+  'paris-2e':  'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Bourse_de_Commerce_-_Paris_%28cropped%29.jpg/1600px-Bourse_de_Commerce_-_Paris_%28cropped%29.jpg',
+  'paris-3e':  'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Paris_-_Mus%C3%A9e_Carnavalet_-_Facade_principale_%281%29.jpg/1600px-Paris_-_Mus%C3%A9e_Carnavalet_-_Facade_principale_%281%29.jpg',
+  'paris-4e':  'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Notre-Dame_de_Paris_2013-07-24.jpg/1600px-Notre-Dame_de_Paris_2013-07-24.jpg',
+  'paris-5e':  'https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Pantheon_de_Paris_2011.jpg/1600px-Pantheon_de_Paris_2011.jpg',
+  'paris-6e':  'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Jardin_du_Luxembourg%2C_6th_Arrondissement%2C_Paris_%288515558939%29.jpg/1600px-Jardin_du_Luxembourg%2C_6th_Arrondissement%2C_Paris_%288515558939%29.jpg',
+  'paris-7e':  'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg/1066px-Tour_Eiffel_Wikimedia_Commons.jpg',
+  'paris-8e':  'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Arc_de_Triomphe%2C_Paris_21_October_2010.jpg/1600px-Arc_de_Triomphe%2C_Paris_21_October_2010.jpg',
+  'paris-9e':  'https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Paris_Opera_full_frontal_architecture%2C_May_2011.jpg/1600px-Paris_Opera_full_frontal_architecture%2C_May_2011.jpg',
+  'paris-10e': 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Canal_saint_martin_paris_10.jpg/1600px-Canal_saint_martin_paris_10.jpg',
+  'paris-11e': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Paris_Bastille_Opera.jpg/1600px-Paris_Bastille_Opera.jpg',
+  'paris-12e': 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Bois_de_Vincennes_-_Lac_Daumesnil.jpg/1600px-Bois_de_Vincennes_-_Lac_Daumesnil.jpg',
+  'paris-13e': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/BnF_-_Fran%C3%A7ois-Mitterrand_-_Nuit_%281%29.jpg/1600px-BnF_-_Fran%C3%A7ois-Mitterrand_-_Nuit_%281%29.jpg',
+  'paris-14e': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Tour_Montparnasse_2014.jpg/1066px-Tour_Montparnasse_2014.jpg',
+  'paris-15e': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Tour_Montparnasse_2014.jpg/1066px-Tour_Montparnasse_2014.jpg',
+  'paris-16e': 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Trocad%C3%A9ro%2C_Tour_Eiffel_-_Paris_%28cropped%29.jpg/1600px-Trocad%C3%A9ro%2C_Tour_Eiffel_-_Paris_%28cropped%29.jpg',
+  'paris-17e': 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Paris_17e_-_Boulevard_des_Batignolles_-_panoramio.jpg/1600px-Paris_17e_-_Boulevard_des_Batignolles_-_panoramio.jpg',
+  'paris-18e': 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Basilique_du_Sacr%C3%A9_C%C5%93ur_%281%29.jpg/1066px-Basilique_du_Sacr%C3%A9_C%C5%93ur_%281%29.jpg',
+  'paris-19e': 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Buttes_Chaumont_-_Lac_et_Temple_de_la_Sibylle.jpg/1600px-Buttes_Chaumont_-_Lac_et_Temple_de_la_Sibylle.jpg',
+  'paris-20e': 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/P%C3%A8re_Lachaise_-_Division_88_-_Vue_g%C3%A9n%C3%A9rale.jpg/1600px-P%C3%A8re_Lachaise_-_Division_88_-_Vue_g%C3%A9n%C3%A9rale.jpg',
+  // Hauts-de-Seine 92
+  'boulogne-billancourt':  'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Boulogne-Billancourt_-_Ile_Seguin.jpg/1600px-Boulogne-Billancourt_-_Ile_Seguin.jpg',
+  'neuilly-sur-seine':     'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Neuilly-sur-Seine_-_Panorama.jpg/1600px-Neuilly-sur-Seine_-_Panorama.jpg',
+  'courbevoie':            'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/La_Defense_from_Arc_de_Triomphe.jpg/1600px-La_Defense_from_Arc_de_Triomphe.jpg',
+  'puteaux':               'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/La_Defense_from_Arc_de_Triomphe.jpg/1600px-La_Defense_from_Arc_de_Triomphe.jpg',
+  'nanterre':              'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/La_Defense_from_Arc_de_Triomphe.jpg/1600px-La_Defense_from_Arc_de_Triomphe.jpg',
+  'saint-cloud':           'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Domaine_de_Saint-Cloud_-_Grand_Jet_d%27eau_%28cropped%29.jpg/1600px-Domaine_de_Saint-Cloud_-_Grand_Jet_d%27eau_%28cropped%29.jpg',
+  'meudon':                'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Meudon_Terrasse.jpg/1600px-Meudon_Terrasse.jpg',
+  'sceaux':                'https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Domaine_de_Sceaux_-_Grandes_Cascades_%281%29.jpg/1600px-Domaine_de_Sceaux_-_Grandes_Cascades_%281%29.jpg',
+  'rueil-malmaison':       'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Ch%C3%A2teau_de_Malmaison_2012.jpg/1600px-Ch%C3%A2teau_de_Malmaison_2012.jpg',
+  'sevres':                'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/S%C3%A8vres_Manufacture_nationale_de_porcelaine.jpg/1600px-S%C3%A8vres_Manufacture_nationale_de_porcelaine.jpg',
+}

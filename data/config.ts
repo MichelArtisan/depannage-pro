@@ -23,7 +23,7 @@ export const serviceDescription: Record<string, string> = {
 }
 
 export const serviceHeroTitle: Record<string, string> = {
-  serrurier:   'Serrurier urgence',
-  plombier:    'Plombier urgence',
-  electricien: 'Électricien urgence',
+  serrurier:   'Nos serruriers certifiés de confiance',
+  plombier:    'Nos plombiers certifiés de confiance',
+  electricien: 'Nos électriciens certifiés de confiance',
 }

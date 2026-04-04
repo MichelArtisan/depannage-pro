@@ -24,3 +24,318 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes gyrophare {
+  0%   { background-color: #dc2626; box-shadow: 0 0 24px 6px #dc2626, 0 0 60px 10px #ff000055; }
+  45%  { background-color: #dc2626; box-shadow: 0 0 24px 6px #dc2626, 0 0 60px 10px #ff000055; }
+  50%  { background-color: #1d4ed8; box-shadow: 0 0 24px 6px #1d4ed8, 0 0 60px 10px #0000ff55; }
+  95%  { background-color: #1d4ed8; box-shadow: 0 0 24px 6px #1d4ed8, 0 0 60px 10px #0000ff55; }
+  100% { background-color: #dc2626; box-shadow: 0 0 24px 6px #dc2626, 0 0 60px 10px #ff000055; }
+}
+
+.btn-gyrophare {
+  animation: gyrophare 1s ease-in-out infinite;
+}
+
+/* ══ EMOJI TÉLÉPHONE URGENCE ══ */
+/* Secousse du téléphone */
+@keyframes phone-urgence {
+  0%   { transform: rotate(0deg)   scale(1);    }
+  10%  { transform: rotate(-25deg) scale(1.15); }
+  20%  { transform: rotate(25deg)  scale(1.15); }
+  30%  { transform: rotate(-20deg) scale(1.1);  }
+  40%  { transform: rotate(20deg)  scale(1.1);  }
+  50%  { transform: rotate(-10deg) scale(1.05); }
+  60%  { transform: rotate(10deg)  scale(1.05); }
+  70%  { transform: rotate(0deg)   scale(1);    }
+  100% { transform: rotate(0deg)   scale(1);    }
+}
+
+/* Couleur téléphone — même keyframes que gyrophare pour sync parfaite */
+@keyframes phone-color {
+  0%   { filter: sepia(1) saturate(8) hue-rotate(320deg) brightness(1.2); } /* rouge — fond bleu */
+  45%  { filter: sepia(1) saturate(8) hue-rotate(320deg) brightness(1.2); }
+  50%  { filter: sepia(1) saturate(8) hue-rotate(190deg) brightness(1.3); } /* bleu — fond rouge */
+  95%  { filter: sepia(1) saturate(8) hue-rotate(190deg) brightness(1.3); }
+  100% { filter: sepia(1) saturate(8) hue-rotate(320deg) brightness(1.2); }
+}
+
+.gyrophare-icon {
+  display: inline-block;
+  font-size: 1.4em;
+  animation: phone-urgence 1.2s ease-in-out infinite, phone-color 1s linear infinite;
+  transform-origin: center;
+}
+
+.gyrophare-btn-glow {
+  display: inline-block;
+  font-size: 1.4em;
+  animation: phone-urgence 1.2s ease-in-out infinite, phone-color 1s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes phone-ring {
+  0%   { transform: rotate(0deg); }
+  10%  { transform: rotate(-15deg); }
+  20%  { transform: rotate(15deg); }
+  30%  { transform: rotate(-10deg); }
+  40%  { transform: rotate(10deg); }
+  50%  { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.phone-ring {
+  display: inline-block;
+  animation: phone-ring 2.5s ease-in-out infinite;
+}
+
+.btn-appel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #16a34a, #15803d, #166534, #15803d, #16a34a);
+  background-size: 300% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-appel:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(22, 163, 74, 0.5);
+}
+
+.btn-appel:active {
+  transform: scale(0.97);
+}
+
+/* ── Style 2 : bordure neon animée ── */
+@keyframes neon-border {
+  0%, 100% { box-shadow: 0 0 8px 2px #22c55e, inset 0 0 8px 1px #22c55e33; border-color: #22c55e; }
+  50%       { box-shadow: 0 0 20px 6px #16a34a, inset 0 0 14px 2px #16a34a44; border-color: #4ade80; }
+}
+.btn-neon {
+  background: transparent;
+  border: 2px solid #22c55e;
+  color: #22c55e;
+  animation: neon-border 2s ease-in-out infinite;
+  font-weight: 900;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-neon:hover { background: #22c55e; color: #fff; }
+
+/* ── Style 3 : barre d'urgence avec clignotement ── */
+@keyframes blink-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+@keyframes slide-in-cta {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.btn-urgence-bar {
+  background: linear-gradient(90deg, #991b1b, #dc2626, #ef4444, #dc2626, #991b1b);
+  background-size: 300% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+  font-weight: 900;
+  color: #fff;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-urgence-bar:hover { transform: scale(1.02); box-shadow: 0 8px 30px rgba(220,38,38,0.5); }
+.blink { animation: blink-dot 1s step-start infinite; }
+
+/* ── Style 4 : bouton pill flottant avec rebond ── */
+@keyframes float-bounce {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+.btn-float {
+  background: #fff;
+  color: #111;
+  font-weight: 900;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  animation: float-bounce 3s ease-in-out infinite;
+  transition: box-shadow 0.2s;
+}
+.btn-float:hover { box-shadow: 0 14px 40px rgba(0,0,0,0.3); }
+
+/* ══════════════ ANIMATIONS MINI-GIF PRESTATIONS ══════════════ */
+
+@keyframes anim-bounce {
+  0%, 100% { transform: translateY(0); }
+  40%       { transform: translateY(-10px); }
+  60%       { transform: translateY(-6px); }
+}
+.anim-bounce { animation: anim-bounce 1.4s ease-in-out infinite; }
+
+@keyframes anim-spin {
+  0%   { transform: rotate(0deg); }
+  80%  { transform: rotate(360deg); }
+  100% { transform: rotate(360deg); }
+}
+.anim-spin { animation: anim-spin 2s ease-in-out infinite; }
+
+@keyframes anim-shake {
+  0%, 100% { transform: rotate(0deg); }
+  15%       { transform: rotate(-18deg); }
+  30%       { transform: rotate(16deg); }
+  45%       { transform: rotate(-12deg); }
+  60%       { transform: rotate(10deg); }
+  75%       { transform: rotate(-5deg); }
+}
+.anim-shake { animation: anim-shake 2s ease-in-out infinite; }
+
+@keyframes anim-pulse-scale {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.3); }
+}
+.anim-pulse-scale { animation: anim-pulse-scale 1.2s ease-in-out infinite; }
+
+@keyframes anim-drip {
+  0%   { transform: translateY(0) scaleY(1); opacity: 1; }
+  60%  { transform: translateY(8px) scaleY(1.2); opacity: 0.8; }
+  80%  { transform: translateY(12px) scaleY(0.9); opacity: 0.4; }
+  100% { transform: translateY(0) scaleY(1); opacity: 1; }
+}
+.anim-drip { animation: anim-drip 1.6s ease-in-out infinite; }
+
+@keyframes anim-flash {
+  0%, 100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+  20%       { opacity: 0.3; transform: scale(0.9); filter: brightness(0.5); }
+  40%       { opacity: 1; transform: scale(1.15); filter: brightness(1.8); }
+  60%       { opacity: 0.5; transform: scale(1); filter: brightness(0.7); }
+  80%       { opacity: 1; transform: scale(1.05); filter: brightness(1.4); }
+}
+.anim-flash { animation: anim-flash 1.8s ease-in-out infinite; }
+
+@keyframes anim-swing {
+  0%, 100% { transform: rotate(-20deg); }
+  50%       { transform: rotate(20deg); }
+}
+.anim-swing { transform-origin: top center; animation: anim-swing 1.2s ease-in-out infinite; }
+
+@keyframes anim-tada {
+  0%         { transform: scale(1) rotate(0deg); }
+  10%, 20%   { transform: scale(0.9) rotate(-8deg); }
+  30%, 50%, 70%, 90% { transform: scale(1.1) rotate(8deg); }
+  40%, 60%, 80%      { transform: scale(1.1) rotate(-8deg); }
+  100%       { transform: scale(1) rotate(0deg); }
+}
+.anim-tada { animation: anim-tada 2s ease-in-out infinite; }
+
+/* ══ FOND COUCHER DE SOLEIL PRESTATIONS ══ */
+@keyframes sunset-sun-pulse {
+  0%, 100% { opacity: 0.55; transform: translateX(-50%) scale(1);    filter: blur(38px); }
+  50%       { opacity: 0.80; transform: translateX(-50%) scale(1.18); filter: blur(30px); }
+}
+@keyframes sunset-haze-l {
+  0%, 100% { opacity: 0.35; transform: scale(1)    translateY(0px); }
+  50%       { opacity: 0.55; transform: scale(1.12) translateY(-12px); }
+}
+@keyframes sunset-haze-r {
+  0%, 100% { opacity: 0.30; transform: scale(1)    translateY(0px); }
+  50%       { opacity: 0.50; transform: scale(1.08) translateY(10px); }
+}
+@keyframes sunset-sky-shift {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.88; }
+}
+.sunset-sun   { animation: sunset-sun-pulse 5s ease-in-out infinite; }
+.sunset-haze-l{ animation: sunset-haze-l    7s ease-in-out infinite; }
+.sunset-haze-r{ animation: sunset-haze-r    9s ease-in-out infinite; }
+.sunset-sky   { animation: sunset-sky-shift 8s ease-in-out infinite; }
+
+/* ══ FOND ANIMÉ PRESTATIONS : icônes flottantes ══ */
+@keyframes float-bg-a {
+  0%   { transform: translateY(0px)   rotate(-8deg)  scale(1);    }
+  20%  { transform: translateY(-35px) rotate(12deg)  scale(1.15); }
+  45%  { transform: translateY(-18px) rotate(-10deg) scale(0.92); }
+  70%  { transform: translateY(-50px) rotate(8deg)   scale(1.12); }
+  100% { transform: translateY(0px)   rotate(-8deg)  scale(1);    }
+}
+@keyframes float-bg-b {
+  0%   { transform: translateY(0px)   rotate(12deg)  scale(1);    }
+  25%  { transform: translateY(-42px) rotate(-14deg) scale(1.18); }
+  55%  { transform: translateY(-20px) rotate(6deg)   scale(0.88); }
+  80%  { transform: translateY(-55px) rotate(-10deg) scale(1.1);  }
+  100% { transform: translateY(0px)   rotate(12deg)  scale(1);    }
+}
+@keyframes float-bg-c {
+  0%   { transform: translateY(0px)   rotate(0deg)   scale(1);    }
+  30%  { transform: translateY(-45px) rotate(16deg)  scale(1.2);  }
+  60%  { transform: translateY(-22px) rotate(-12deg) scale(0.9);  }
+  85%  { transform: translateY(-60px) rotate(8deg)   scale(1.08); }
+  100% { transform: translateY(0px)   rotate(0deg)   scale(1);    }
+}
+.float-bg-a { animation: float-bg-a var(--dur, 7s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+.float-bg-b { animation: float-bg-b var(--dur, 9s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+.float-bg-c { animation: float-bg-c var(--dur, 11s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+
+/* ══ STATUS DISPO : onde verte qui se propage ══ */
+@keyframes ripple-dispo {
+  0%   { transform: scale(1);   opacity: 0.8; }
+  100% { transform: scale(3.5); opacity: 0; }
+}
+.status-dispo-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.status-dispo-ring::before,
+.status-dispo-ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: ripple-dispo 2s ease-out infinite;
+}
+.status-dispo-ring::after {
+  animation-delay: 0.7s;
+}
+
+/* ══ STATUS INTER : radar qui tourne ══ */
+@keyframes radar-sweep {
+  0%   { transform: rotate(0deg);   opacity: 1; }
+  100% { transform: rotate(360deg); opacity: 1; }
+}
+@keyframes radar-ping {
+  0%   { transform: scale(1);   opacity: 0.6; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+.status-inter-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.status-inter-ring::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: #f97316;
+  border-right-color: #f97316;
+  animation: radar-sweep 1s linear infinite;
+}
+.status-inter-ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #f97316;
+  animation: radar-ping 1.5s ease-out infinite;
+}
