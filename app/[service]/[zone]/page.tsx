@@ -136,9 +136,10 @@ export default async function ServiceZonePage({ params }: Props) {
   const is92 = zone.department === '92'
   const gradient = is92 ? (city92Colors[zone.slug] ?? 'from-blue-900 to-blue-700') : (zone.heroGradient ?? 'from-blue-900 to-blue-700')
 
-  // Photo : d'abord camion local, sinon satellite Mapbox, sinon gradient
+  // Photo : camion local si dispo, sinon photo générique Paris
   const truckPhoto = hasTruckPhoto(zone.slug)
-  const satelliteUrl = !truckPhoto ? getSatelliteUrl(zone.lat, zone.lng) : null
+  const truckPhotoSrc = truckPhoto ? `/camion/${zone.slug}.jpg` : `/camion/paris-1er.jpg`
+  const satelliteUrl = null
 
   const cards = serviceCards[service] ?? []
   const bgIcons = serviceBgIcons[service] ?? []
@@ -160,12 +161,9 @@ export default async function ServiceZonePage({ params }: Props) {
 
       {/* ═══════════════════ HERO PLEIN ÉCRAN ═══════════════════ */}
       <section className="relative h-screen min-h-[600px] flex flex-col text-white overflow-hidden">
-        {truckPhoto ? (
-          <Image src={`/camion/${zone.slug}.jpg`} alt={`${label} à ${zone.shortName}`}
+        {truckPhotoSrc ? (
+          <Image src={truckPhotoSrc} alt={`${label} à ${zone.shortName}`}
             fill className="object-cover object-top" priority unoptimized />
-        ) : satelliteUrl ? (
-          <Image src={satelliteUrl} alt={`Vue aérienne de ${zone.shortName}`}
-            fill className="object-cover object-center" priority unoptimized />
         ) : (
           <div className={`absolute inset-0 bg-gradient-to-br ${gradient}`} />
         )}
@@ -787,11 +785,8 @@ export default async function ServiceZonePage({ params }: Props) {
       {/* ═══════════════════ CTA FINAL ═══════════════════ */}
       <section className="relative text-white text-center overflow-hidden">
         <div className="relative w-full h-64 sm:h-80">
-          {truckPhoto ? (
-            <Image src={`/camion/${zone.slug}.jpg`} alt={`${label} à ${zone.shortName}`}
-              fill className="object-cover object-center" unoptimized />
-          ) : satelliteUrl ? (
-            <Image src={satelliteUrl} alt={`Vue aérienne de ${zone.shortName}`}
+          {truckPhotoSrc ? (
+            <Image src={truckPhotoSrc} alt={`${label} à ${zone.shortName}`}
               fill className="object-cover object-center" unoptimized />
           ) : (
             <div className={`absolute inset-0 bg-gradient-to-br ${gradient}`} />
