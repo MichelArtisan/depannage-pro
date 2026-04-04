@@ -278,8 +278,8 @@ export default function IntroAnimation({ service }: { service: string }) {
   const [phase, setPhase] = useState<'show' | 'out' | 'done'>('show')
 
   useEffect(() => {
-    const t1 = setTimeout(() => setPhase('out'), 2200)
-    const t2 = setTimeout(() => setPhase('done'), 3000)
+    const t1 = setTimeout(() => setPhase('out'), 1000)
+    const t2 = setTimeout(() => setPhase('done'), 1500)
     return () => { clearTimeout(t1); clearTimeout(t2) }
   }, [])
 
