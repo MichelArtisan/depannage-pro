@@ -53,6 +53,23 @@ export function getSatelliteUrl(lat: number, lng: number): string | null {
   return `https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/static/${lng},${lat},13,0/1200x630?access_token=${token}`
 }
 
+export async function getCityPhoto(cityName: string): Promise<string | null> {
+  const key = process.env['PEXELS_API_KEY']
+  if (!key) return null
+  try {
+    const query = encodeURIComponent(`${cityName} france ville`)
+    const res = await fetch(
+      `https://api.pexels.com/v1/search?query=${query}&per_page=1&orientation=landscape`,
+      { headers: { Authorization: key }, next: { revalidate: 86400 * 30 } }
+    )
+    if (!res.ok) return null
+    const data = await res.json()
+    return data.photos?.[0]?.src?.large2x ?? null
+  } catch {
+    return null
+  }
+}
+
 export async function getCommune(slug: string): Promise<Commune | null> {
   try {
     // Convertit le slug en terme de recherche

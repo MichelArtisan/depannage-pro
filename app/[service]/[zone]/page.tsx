@@ -10,7 +10,7 @@ import PrestationCard from '@/components/PrestationCard'
 import Reviews from '@/components/Reviews'
 import FAQ from '@/components/FAQ'
 import IntroAnimation from '@/components/IntroAnimation'
-import { getCommune, getSatelliteUrl } from '@/lib/getCommune'
+import { getCommune, getSatelliteUrl, getCityPhoto } from '@/lib/getCommune'
 import fs from 'fs'
 import path from 'path'
 
@@ -136,10 +136,12 @@ export default async function ServiceZonePage({ params }: Props) {
   const is92 = zone.department === '92'
   const gradient = is92 ? (city92Colors[zone.slug] ?? 'from-blue-900 to-blue-700') : (zone.heroGradient ?? 'from-blue-900 to-blue-700')
 
-  // Photo : camion local si dispo, sinon photo générique Paris
+  // Photo : camion local si dispo, sinon Pexels, sinon satellite
   const truckPhoto = hasTruckPhoto(zone.slug)
-  const truckPhotoSrc = truckPhoto ? `/camion/${zone.slug}.jpg` : `/camion/paris-1er.jpg`
-  const satelliteUrl = null
+  const truckPhotoSrc = truckPhoto ? `/camion/${zone.slug}.jpg` : null
+  const pexelsUrl = !truckPhoto ? await getCityPhoto(zone.nom) : null
+  const satelliteUrl = !truckPhoto && !pexelsUrl ? getSatelliteUrl(zone.lat, zone.lng) : null
+  const heroPhoto = truckPhotoSrc ?? pexelsUrl ?? satelliteUrl
 
   const cards = serviceCards[service] ?? []
   const bgIcons = serviceBgIcons[service] ?? []
@@ -161,9 +163,9 @@ export default async function ServiceZonePage({ params }: Props) {
 
       {/* ═══════════════════ HERO PLEIN ÉCRAN ═══════════════════ */}
       <section className="relative h-screen min-h-[600px] flex flex-col text-white overflow-hidden">
-        {truckPhotoSrc ? (
-          <Image src={truckPhotoSrc} alt={`${label} à ${zone.shortName}`}
-            fill className="object-cover object-top" priority unoptimized />
+        {heroPhoto ? (
+          <Image src={heroPhoto} alt={`${label} à ${zone.shortName}`}
+            fill className="object-cover object-center" priority unoptimized />
         ) : (
           <div className={`absolute inset-0 bg-gradient-to-br ${gradient}`} />
         )}
@@ -785,8 +787,8 @@ export default async function ServiceZonePage({ params }: Props) {
       {/* ═══════════════════ CTA FINAL ═══════════════════ */}
       <section className="relative text-white text-center overflow-hidden">
         <div className="relative w-full h-64 sm:h-80">
-          {truckPhotoSrc ? (
-            <Image src={truckPhotoSrc} alt={`${label} à ${zone.shortName}`}
+          {heroPhoto ? (
+            <Image src={heroPhoto} alt={`${label} à ${zone.shortName}`}
               fill className="object-cover object-center" unoptimized />
           ) : (
             <div className={`absolute inset-0 bg-gradient-to-br ${gradient}`} />
