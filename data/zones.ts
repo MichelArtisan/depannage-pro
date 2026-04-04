@@ -6,6 +6,8 @@ export type Zone = {
   index: number
   monument?: string        // 75 uniquement — nom du lieu iconique
   heroGradient?: string    // couleur de fond si pas encore de photo
+  lat?: number
+  lng?: number
 }
 
 // Couleurs représentatives par ville 92 (en attendant la photo camion)
