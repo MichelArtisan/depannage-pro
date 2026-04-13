@@ -21,8 +21,7 @@ const services = [
 ]
 
 function maskPhone(display: string) {
-  const parts = display.split(' ')
-  return { visible: parts.slice(0, 3).join(' '), hidden: '·· ··' }
+  return { visible: display, hidden: '' }
 }
 
 export default function ParisPage() {

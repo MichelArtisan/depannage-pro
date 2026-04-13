@@ -1,8 +1,8 @@
-export const PHONE_URGENCE = '0123456789'
-export const PHONE_SOCIETE = '0612345678'
+export const PHONE_URGENCE = '0184161291'
+export const PHONE_SOCIETE = '0184161291'
 
-export const PHONE_URGENCE_DISPLAY = '01 23 45 67 89'
-export const PHONE_SOCIETE_DISPLAY = '06 12 34 56 78'
+export const PHONE_URGENCE_DISPLAY = '01 84 16 12 91'
+export const PHONE_SOCIETE_DISPLAY = '01 84 16 12 91'
 
 export const serviceLabels: Record<string, string> = {
   serrurier:    'Serrurier',

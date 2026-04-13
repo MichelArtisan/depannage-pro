@@ -2,10 +2,7 @@ import { PHONE_URGENCE, PHONE_SOCIETE } from '@/data/config'
 
 // Affiche le début du numéro et cache la fin pour inciter l'appel
 function maskPhone(display: string) {
-  // Ex : "01 23 45 67 89" → "01 23 45 ·· ··"
-  const parts = display.split(' ')
-  const visible = parts.slice(0, 3).join(' ')
-  return { visible, hidden: '·· ··' }
+  return { visible: display, hidden: '' }
 }
 
 type Props = {
